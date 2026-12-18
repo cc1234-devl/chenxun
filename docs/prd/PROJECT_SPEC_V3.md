@@ -108,7 +108,7 @@ RBAC 不引入新组件：新增数据表（roles、permissions、user_roles、r
 | 变更项 | 说明 |
 |--------|------|
 | `role` 字段 | **废弃**。V1 中用户表含 `role`（text，扁平角色字段）。改为由 `user_roles` 关联表管理；该字段保留但不再读写，由迁移脚本完成存量值 → 角色实例的映射 |
-| 其余字段 | 不变：username、email、password、phone、avatar、department、position、status、last_login_at、resource_scope、resource_scope_ids |
+| 其余字段 | 不变：username、email、password、phone、avatar、department、position、status、is_active、is_superuser、last_login_at、resource_scope、resource_scope_ids |
 
 > 说明：`resource_scope` / `resource_scope_ids` 在 V1 为「粗粒度」范围概念。V2 中**资源范围以角色为准**（见 3.3），用户表这两个字段仅作为迁移来源，V2 之后不再作为授权判断依据。
 
@@ -407,7 +407,7 @@ app/src/services/
 |--------|------------|---------|---------|
 | 200 | 200 | 成功 | 请求成功（**V3 裁决**：成功码统一为 `code: 200`，与第六节响应示例一致；历史遗留的 `0` 成功码不再使用） |
 | 14003 | 403 | Forbidden（附缺少权限码说明） | **V2 新增**：授权判定不通过 |
-| 10001 | 401 | Unauthorized | 未认证/Token 无效（含 V2：角色变更后旧 token 失效） |
+| 10001 | 401 | Unauthorized | 未认证/Token 无效（演进实现后含：角色变更后旧 token 失效，见第八节 A-V2-05 注） |
 | 10002 | 404 | Resource not found | 资源不存在 |
 | 10003 | 400 | Validation error | 参数校验失败 |
 | 10004 | 409 | Conflict | 唯一键冲突 |
@@ -545,8 +545,8 @@ VITE_USE_MOCK=false VITE_API_BASE=http://localhost:8080/api npm run dev   # 真�
 6. **对话日志**：对话列表/详情、标注、导出
 7. **数据统计**：用量统计、费用分析、效果评估
 8. **系统管理扩展**：API Key 管理、审计日志、告警规则、系统配置
-9. **RBAC（V2 新增）**：roles/permissions 数据表 + 内置角色/存量用户数据迁移 + 授权判定中间件 + token 失效联动（改密码/改状态/改角色，以 4.11.2 裁决为准）+ 用户有效权限查询
-10. **会话演进（V3 降级项，非本期）**：token 刷新/登出接口、60 分钟滑动过期（源自 V2 表述，经 D1 裁决不作为基线，另立版本需求）
+9. **RBAC（V2 新增）**：roles/permissions 数据表 + 内置角色/存量用户数据迁移 + 授权判定中间件 + 用户有效权限查询 + token 失效联动（改密码/改状态/改角色；本期验收下限为「重新登录生效」，吊销联动实现见第 10 项）
+10. **会话演进（V3 降级项，非本期）**：token 刷新/登出接口、60 分钟滑动过期、token 吊销联动（改密码/改状态/角色变更后既有 token 立即失效）（源自 V2 表述，经 D1 裁决不作为基线，另立版本需求）
 
 ### 前端待完善
 
