@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>物理模型 · Prompt / 知识库表结构</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #f6f4f0;
+      --color-ink: #2c3e50;
+      --color-muted: #4f6275;
+      --color-accent: #9c5530;
+    }
+    body { font-family: 'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif; background: #f6f4f0; color: #2c3e50; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem; }
+    .frame { max-width: 1320px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; display: flex; justify-content: center; }
+    .eyebrow { font-family: 'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace; font-size: 8px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #4f6275; margin-bottom: 8px; text-align: center; }
+    h1 { font-family: 'Instrument Serif', 'Noto Serif', 'Noto Sans SC', serif; font-size: 28px; font-weight: 400; letter-spacing: -0.02em; text-align: center; margin-bottom: 24px; }
+    svg { width: 100%; min-width: 1280px; display: block; margin: 0 auto; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">ER / Data Model</p>
+    <h1>物理模型 · Prompt / 知识库表结构</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="er_physical_prompt_kb-title er_physical_prompt_kb-desc">
+        <title id="er_physical_prompt_kb-title">物理模型 · Prompt / 知识库表结构</title>
+        <desc id="er_physical_prompt_kb-desc">Prompt 版本与知识库、文档、分段表的列级外键和索引关键列。</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f6275"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#9c5530"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2c3e50"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#f6f4f0"/>
+    <line x1="197.5" y1="400" x2="197.5" y2="300" stroke="#4f6275" stroke-width="1" marker-end="url(#arrow)"/>
+    <rect x="170.5" y="280" width="54" height="12" rx="2" fill="#f6f4f0"/>
+    <text x="197.5" y="289" fill="#5a6b7d" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.06em">CASCADE</text>
+    <path d="M 895 162.12 H 843 Q 835 162.12 835 154.12 V 169.4 Q 835 161.4 827 161.4 H 775" fill="none" stroke="#4f6275" stroke-width="1" marker-end="url(#arrow)"/>
+    <rect x="808" y="142" width="54" height="12" rx="2" fill="#f6f4f0"/>
+    <text x="835" y="151" fill="#5a6b7d" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.06em">CASCADE</text>
+    <line x1="1090.0" y1="400" x2="1090.0" y2="276" stroke="#4f6275" stroke-width="1" marker-end="url(#arrow)"/>
+    <rect x="1063" y="256" width="54" height="12" rx="2" fill="#f6f4f0"/>
+    <text x="1090" y="265" fill="#5a6b7d" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.06em">CASCADE</text>
+    <path d="M 895 445 H 843 Q 835 445 835 437 V 263 Q 835 255 827 255 H 775" fill="none" stroke="#4f6275" stroke-width="1" marker-end="url(#arrow)"/>
+    <rect x="808" y="235" width="54" height="12" rx="2" fill="#f6f4f0"/>
+    <text x="835" y="244" fill="#5a6b7d" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.06em">CASCADE</text>
+    <rect x="135" y="120" width="250" height="180" rx="6" fill="#f6f4f0"/>
+    <rect x="135" y="120" width="250" height="180" rx="6" fill="#f6f4f0" stroke="#4f6275" stroke-width="1"/>
+    <line x1="135" y1="148" x2="385" y2="148" stroke="rgba(44,62,80,0.12)" stroke-width="1"/>
+    <rect x="143" y="125" width="40" height="14" rx="2" fill="none" stroke="#4f6275" stroke-opacity="0.45" stroke-width="0.8"/>
+    <text x="163" y="135" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+    <text x="191" y="139" fill="#2c3e50" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">prompts</text>
+    <rect x="136" y="148" width="248" height="24" fill="#2c3e50" fill-opacity="0.025"/>
+    <rect x="267" y="153" width="28" height="13" rx="2" fill="#ece9e2" stroke="#b9c2c9" stroke-width="0.6"/>
+    <text x="145" y="164" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">id</text>
+    <text x="375" y="164" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">INTEGER</text>
+    <text x="281.0" y="162" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle">PK</text>
+    <rect x="267" y="177" width="28" height="13" rx="2" fill="#ece9e2" stroke="#b9c2c9" stroke-width="0.6"/>
+    <text x="145" y="188" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">name</text>
+    <text x="375" y="188" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">VARCHAR(200)</text>
+    <text x="281.0" y="186" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle">NN</text>
+    <rect x="136" y="196" width="248" height="24" fill="#2c3e50" fill-opacity="0.025"/>
+    <rect x="267" y="201" width="28" height="13" rx="2" fill="#ece9e2" stroke="#b9c2c9" stroke-width="0.6"/>
+    <text x="145" y="212" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">category</text>
+    <text x="375" y="212" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">VARCHAR(50)</text>
+    <text x="281.0" y="210" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle">NN</text>
+    <text x="145" y="236" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">tags</text>
+    <text x="375" y="236" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">TEXT/JSON</text>
+    <rect x="136" y="244" width="248" height="24" fill="#2c3e50" fill-opacity="0.025"/>
+    <text x="145" y="260" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">variables</text>
+    <text x="375" y="260" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">TEXT/JSON</text>
+    <rect x="267" y="273" width="28" height="13" rx="2" fill="#ece9e2" stroke="#b9c2c9" stroke-width="0.6"/>
+    <text x="145" y="284" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">status</text>
+    <text x="375" y="284" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">VARCHAR(50)</text>
+    <text x="281.0" y="282" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle">NN</text>
+    <rect x="135" y="400" width="250" height="156" rx="6" fill="#f6f4f0"/>
+    <rect x="135" y="400" width="250" height="156" rx="6" fill="#f6f4f0" stroke="#4f6275" stroke-width="1"/>
+    <line x1="135" y1="428" x2="385" y2="428" stroke="rgba(44,62,80,0.12)" stroke-width="1"/>
+    <rect x="143" y="405" width="40" height="14" rx="2" fill="none" stroke="#4f6275" stroke-opacity="0.45" stroke-width="0.8"/>
+    <text x="163" y="415" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+    <text x="191" y="419" fill="#2c3e50" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">prompt_versions</text>
+    <rect x="136" y="428" width="248" height="24" fill="#2c3e50" fill-opacity="0.025"/>
+    <rect x="267" y="433" width="28" height="13" rx="2" fill="#ece9e2" stroke="#b9c2c9" stroke-width="0.6"/>
+    <text x="145" y="444" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">id</text>
+    <text x="375" y="444" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">INTEGER</text>
+    <text x="281.0" y="442" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle">PK</text>
+    <rect x="267" y="457" width="28" height="13" rx="2" fill="#ece9e2" stroke="#b9c2c9" stroke-width="0.6"/>
+    <text x="145" y="468" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">prompt_id</text>
+    <text x="375" y="468" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">BIGINT</text>
+    <text x="281.0" y="466" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle">FK</text>
+    <rect x="136" y="476" width="248" height="24" fill="#2c3e50" fill-opacity="0.025"/>
+    <rect x="267" y="481" width="28" height="13" rx="2" fill="#ece9e2" stroke="#b9c2c9" stroke-width="0.6"/>
+    <text x="145" y="492" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">version</text>
+    <text x="375" y="492" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">VARCHAR(50)</text>
+    <text x="281.0" y="490" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle">NN</text>
+    <rect x="267" y="505" width="28" height="13" rx="2" fill="#ece9e2" stroke="#b9c2c9" stroke-width="0.6"/>
+    <text x="145" y="516" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">content</text>
+    <text x="375" y="516" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">TEXT</text>
+    <text x="281.0" y="514" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle">NN</text>
+    <rect x="136" y="524" width="248" height="24" fill="#2c3e50" fill-opacity="0.025"/>
+    <rect x="267" y="529" width="28" height="13" rx="2" fill="#ece9e2" stroke="#b9c2c9" stroke-width="0.6"/>
+    <text x="145" y="540" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">is_current</text>
+    <text x="375" y="540" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">BOOL</text>
+    <text x="281.0" y="538" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle">NN</text>
+    <rect x="505" y="120" width="270" height="180" rx="6" fill="#f6f4f0"/>
+    <rect x="505" y="120" width="270" height="180" rx="6" fill="rgba(156,85,48,0.08)" stroke="#9c5530" stroke-width="1"/>
+    <line x1="505" y1="148" x2="775" y2="148" stroke="rgba(44,62,80,0.12)" stroke-width="1"/>
+    <rect x="513" y="125" width="40" height="14" rx="2" fill="none" stroke="#9c5530" stroke-opacity="0.45" stroke-width="0.8"/>
+    <text x="533" y="135" fill="#9c5530" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+    <text x="561" y="139" fill="#2c3e50" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">knowledge_bases</text>
+    <rect x="506" y="148" width="268" height="24" fill="#2c3e50" fill-opacity="0.025"/>
+    <rect x="657" y="153" width="28" height="13" rx="2" fill="#ece9e2" stroke="#b9c2c9" stroke-width="0.6"/>
+    <text x="515" y="164" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">id</text>
+    <text x="765" y="164" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">INTEGER</text>
+    <text x="671.0" y="162" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle">PK</text>
+    <rect x="657" y="177" width="28" height="13" rx="2" fill="#ece9e2" stroke="#b9c2c9" stroke-width="0.6"/>
+    <text x="515" y="188" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">name</text>
+    <text x="765" y="188" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">VARCHAR(200)</text>
+    <text x="671.0" y="186" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle">NN</text>
+    <rect x="506" y="196" width="268" height="24" fill="#2c3e50" fill-opacity="0.025"/>
+    <rect x="657" y="201" width="28" height="13" rx="2" fill="#ece9e2" stroke="#b9c2c9" stroke-width="0.6"/>
+    <text x="515" y="212" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">status</text>
+    <text x="765" y="212" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">VARCHAR(50)</text>
+    <text x="671.0" y="210" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle">NN</text>
+    <rect x="657" y="225" width="28" height="13" rx="2" fill="#ece9e2" stroke="#b9c2c9" stroke-width="0.6"/>
+    <text x="515" y="236" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">embedding_model</text>
+    <text x="765" y="236" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">VARCHAR(100)</text>
+    <text x="671.0" y="234" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle">NN</text>
+    <rect x="506" y="244" width="268" height="24" fill="#2c3e50" fill-opacity="0.025"/>
+    <rect x="657" y="249" width="28" height="13" rx="2" fill="#ece9e2" stroke="#b9c2c9" stroke-width="0.6"/>
+    <text x="515" y="260" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">chunk_method</text>
+    <text x="765" y="260" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">VARCHAR(20)</text>
+    <text x="671.0" y="258" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle">NN</text>
+    <rect x="657" y="273" width="28" height="13" rx="2" fill="#ece9e2" stroke="#b9c2c9" stroke-width="0.6"/>
+    <text x="515" y="284" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">top_k</text>
+    <text x="765" y="284" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">INTEGER</text>
+    <text x="671.0" y="282" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle">NN</text>
+    <rect x="895" y="120" width="260" height="156" rx="6" fill="#f6f4f0"/>
+    <rect x="895" y="120" width="260" height="156" rx="6" fill="#f6f4f0" stroke="#4f6275" stroke-width="1"/>
+    <line x1="895" y1="148" x2="1155" y2="148" stroke="rgba(44,62,80,0.12)" stroke-width="1"/>
+    <rect x="903" y="125" width="40" height="14" rx="2" fill="none" stroke="#4f6275" stroke-opacity="0.45" stroke-width="0.8"/>
+    <text x="923" y="135" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+    <text x="951" y="139" fill="#2c3e50" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">documents</text>
+    <rect x="896" y="148" width="258" height="24" fill="#2c3e50" fill-opacity="0.025"/>
+    <rect x="1037" y="153" width="28" height="13" rx="2" fill="#ece9e2" stroke="#b9c2c9" stroke-width="0.6"/>
+    <text x="905" y="164" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">id</text>
+    <text x="1145" y="164" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">INTEGER</text>
+    <text x="1051.0" y="162" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle">PK</text>
+    <rect x="1037" y="177" width="28" height="13" rx="2" fill="#ece9e2" stroke="#b9c2c9" stroke-width="0.6"/>
+    <text x="905" y="188" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">knowledge_base_id</text>
+    <text x="1145" y="188" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">BIGINT</text>
+    <text x="1051.0" y="186" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle">FK</text>
+    <rect x="896" y="196" width="258" height="24" fill="#2c3e50" fill-opacity="0.025"/>
+    <rect x="1037" y="201" width="28" height="13" rx="2" fill="#ece9e2" stroke="#b9c2c9" stroke-width="0.6"/>
+    <text x="905" y="212" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">file_name</text>
+    <text x="1145" y="212" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">VARCHAR(500)</text>
+    <text x="1051.0" y="210" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle">NN</text>
+    <rect x="1037" y="225" width="28" height="13" rx="2" fill="#ece9e2" stroke="#b9c2c9" stroke-width="0.6"/>
+    <text x="905" y="236" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">status</text>
+    <text x="1145" y="236" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">VARCHAR(50)</text>
+    <text x="1051.0" y="234" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle">NN</text>
+    <rect x="896" y="244" width="258" height="24" fill="#2c3e50" fill-opacity="0.025"/>
+    <text x="905" y="260" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">minio_path</text>
+    <text x="1145" y="260" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">VARCHAR(1000)</text>
+    <rect x="895" y="400" width="260" height="180" rx="6" fill="#f6f4f0"/>
+    <rect x="895" y="400" width="260" height="180" rx="6" fill="#f6f4f0" stroke="#4f6275" stroke-width="1"/>
+    <line x1="895" y1="428" x2="1155" y2="428" stroke="rgba(44,62,80,0.12)" stroke-width="1"/>
+    <rect x="903" y="405" width="40" height="14" rx="2" fill="none" stroke="#4f6275" stroke-opacity="0.45" stroke-width="0.8"/>
+    <text x="923" y="415" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.08em">TABLE</text>
+    <text x="951" y="419" fill="#2c3e50" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">segments</text>
+    <rect x="896" y="428" width="258" height="24" fill="#2c3e50" fill-opacity="0.025"/>
+    <rect x="1037" y="433" width="28" height="13" rx="2" fill="#ece9e2" stroke="#b9c2c9" stroke-width="0.6"/>
+    <text x="905" y="444" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">id</text>
+    <text x="1145" y="444" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">INTEGER</text>
+    <text x="1051.0" y="442" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle">PK</text>
+    <rect x="1037" y="457" width="28" height="13" rx="2" fill="#ece9e2" stroke="#b9c2c9" stroke-width="0.6"/>
+    <text x="905" y="468" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">knowledge_base_id</text>
+    <text x="1145" y="468" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">BIGINT</text>
+    <text x="1051.0" y="466" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle">FK</text>
+    <rect x="896" y="476" width="258" height="24" fill="#2c3e50" fill-opacity="0.025"/>
+    <rect x="1037" y="481" width="28" height="13" rx="2" fill="#ece9e2" stroke="#b9c2c9" stroke-width="0.6"/>
+    <text x="905" y="492" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">document_id</text>
+    <text x="1145" y="492" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">BIGINT</text>
+    <text x="1051.0" y="490" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle">FK</text>
+    <rect x="1037" y="505" width="28" height="13" rx="2" fill="#ece9e2" stroke="#b9c2c9" stroke-width="0.6"/>
+    <text x="905" y="516" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">position</text>
+    <text x="1145" y="516" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">INTEGER</text>
+    <text x="1051.0" y="514" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle">NN</text>
+    <rect x="896" y="524" width="258" height="24" fill="#2c3e50" fill-opacity="0.025"/>
+    <rect x="1037" y="529" width="28" height="13" rx="2" fill="#ece9e2" stroke="#b9c2c9" stroke-width="0.6"/>
+    <text x="905" y="540" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">content</text>
+    <text x="1145" y="540" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">TEXT</text>
+    <text x="1051.0" y="538" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle">NN</text>
+    <rect x="1037" y="553" width="28" height="13" rx="2" fill="#ece9e2" stroke="#b9c2c9" stroke-width="0.6"/>
+    <text x="905" y="564" fill="#2c3e50" font-size="11" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">hit_count</text>
+    <text x="1145" y="564" fill="#4f6275" font-size="9" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="end">INTEGER</text>
+    <text x="1051.0" y="562" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle">NN</text>
+    <text x="440" y="626" fill="#4f6275" font-size="10" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">segments 同时持有 knowledge_base_id 与 document_id，便于按知识库维度检索；两路均为 CASCADE。</text>
+        <line x1="40" y1="662" x2="1240" y2="662" stroke="#2c3e50" stroke-opacity="0.12" stroke-width="1"/>
+        <text x="40" y="679" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" letter-spacing="0.14em">LEGEND</text>
+        <rect x="140" y="673" width="14" height="3" fill="#2c3e50"/><text x="162" y="679" fill="#4f6275" font-size="9" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">PK 主键</text><rect x="440" y="673" width="14" height="3" fill="#4f6275"/><text x="462" y="679" fill="#4f6275" font-size="9" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">FK · CASCADE</text><rect x="740" y="673" width="14" height="3" fill="#9c5530"/><text x="762" y="679" fill="#4f6275" font-size="9" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">检索热列</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

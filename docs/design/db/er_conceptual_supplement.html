@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>概念模型 · 补充实体</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #f6f4f0;
+      --color-ink: #2c3e50;
+      --color-muted: #4f6275;
+      --color-accent: #9c5530;
+    }
+    body { font-family: 'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif; background: #f6f4f0; color: #2c3e50; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem; }
+    .frame { max-width: 1320px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; display: flex; justify-content: center; }
+    .eyebrow { font-family: 'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace; font-size: 8px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #4f6275; margin-bottom: 8px; text-align: center; }
+    h1 { font-family: 'Instrument Serif', 'Noto Serif', 'Noto Sans SC', serif; font-size: 28px; font-weight: 400; letter-spacing: -0.02em; text-align: center; margin-bottom: 24px; }
+    svg { width: 100%; min-width: 1280px; display: block; margin: 0 auto; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">ER / Data Model</p>
+    <h1>概念模型 · 补充实体</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="er_conceptual_supplement-title er_conceptual_supplement-desc">
+        <title id="er_conceptual_supplement-title">概念模型 · 补充实体</title>
+        <desc id="er_conceptual_supplement-desc">Tool、Conversation、ConversationTurn、Prompt 与 PromptVersion 的关系：Conversation 与 ConversationTurn 为 V1 目标态，Tool/Prompt 为配置弱引用。</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f6275"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#9c5530"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2c3e50"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#f6f4f0"/>
+    <path d="M 360 148 H 432 Q 440 148 440 156 V 151 Q 440 159 448 159 H 520" fill="none" stroke="#4f6275" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+    <rect x="419" y="118" width="42" height="12" rx="2" fill="#f6f4f0"/>
+    <text x="440" y="127" fill="#5a6b7d" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.06em">1 : N</text>
+    <line x1="650.0" y1="218" x2="650.0" y2="380" stroke="#4f6275" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+    <rect x="629" y="238" width="42" height="12" rx="2" fill="#f6f4f0"/>
+    <text x="650" y="247" fill="#5a6b7d" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.06em">1 : N</text>
+    <line x1="240.0" y1="196" x2="240.0" y2="380" stroke="#4f6275" stroke-width="1" stroke-dasharray="5,4" marker-end="url(#arrow)"/>
+    <rect x="225" y="176" width="30" height="12" rx="2" fill="#f6f4f0"/>
+    <text x="240" y="185" fill="#5a6b7d" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.06em">弱引用</text>
+    <line x1="1030.0" y1="358" x2="1030.0" y2="460" stroke="#4f6275" stroke-width="1" marker-end="url(#arrow)"/>
+    <rect x="1009" y="338" width="42" height="12" rx="2" fill="#f6f4f0"/>
+    <text x="1030" y="347" fill="#5a6b7d" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.06em">1 : N</text>
+    <rect x="120" y="100" width="240" height="96" rx="6" fill="#f6f4f0"/>
+    <rect x="120" y="100" width="240" height="96" rx="6" fill="rgba(156,85,48,0.08)" stroke="#9c5530" stroke-width="1"/>
+    <line x1="120" y1="128" x2="360" y2="128" stroke="rgba(44,62,80,0.12)" stroke-width="1"/>
+    <rect x="128" y="105" width="40" height="14" rx="2" fill="none" stroke="#9c5530" stroke-opacity="0.45" stroke-width="0.8"/>
+    <text x="148" y="115" fill="#9c5530" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.08em">ENTITY</text>
+    <text x="176" y="119" fill="#2c3e50" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">Agent</text>
+    <rect x="121" y="128" width="238" height="20" fill="#2c3e50" fill-opacity="0.025"/>
+    <text x="130" y="143" fill="#9c5530" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">#</text>
+    <text x="154" y="143" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">id</text>
+    <text x="130" y="163" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace"></text>
+    <text x="154" y="163" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">name</text>
+    <rect x="121" y="168" width="238" height="20" fill="#2c3e50" fill-opacity="0.025"/>
+    <text x="130" y="183" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace"></text>
+    <text x="154" y="183" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">config (JSON)</text>
+    <rect x="120" y="380" width="240" height="118" rx="6" fill="#f6f4f0"/>
+    <rect x="120" y="380" width="240" height="118" rx="6" fill="#f6f4f0" stroke="#4f6275" stroke-width="1"/>
+    <line x1="120" y1="408" x2="360" y2="408" stroke="rgba(44,62,80,0.12)" stroke-width="1"/>
+    <rect x="128" y="385" width="40" height="14" rx="2" fill="none" stroke="#4f6275" stroke-opacity="0.45" stroke-width="0.8"/>
+    <text x="148" y="395" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.08em">ENTITY</text>
+    <text x="176" y="399" fill="#2c3e50" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">Tool</text>
+    <rect x="121" y="408" width="238" height="20" fill="#2c3e50" fill-opacity="0.025"/>
+    <text x="130" y="423" fill="#9c5530" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">#</text>
+    <text x="154" y="423" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">id</text>
+    <text x="130" y="443" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace"></text>
+    <text x="154" y="443" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">name</text>
+    <rect x="121" y="448" width="238" height="20" fill="#2c3e50" fill-opacity="0.025"/>
+    <text x="130" y="463" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace"></text>
+    <text x="154" y="463" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">function_definition</text>
+    <line x1="120" y1="468" x2="360" y2="468" stroke="rgba(44,62,80,0.12)" stroke-width="1"/>
+    <text x="130" y="484" fill="#4f6275" font-size="9" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">Agent config 弱引用，无 FK</text>
+    <rect x="520" y="100" width="260" height="118" rx="6" fill="#f6f4f0" stroke="#4f6275" stroke-width="1" stroke-dasharray="5,4"/>
+    <line x1="520" y1="128" x2="780" y2="128" stroke="rgba(44,62,80,0.12)" stroke-width="1"/>
+    <rect x="528" y="105" width="40" height="14" rx="2" fill="none" stroke="#4f6275" stroke-opacity="0.45" stroke-width="0.8"/>
+    <text x="548" y="115" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.08em">ENTITY</text>
+    <text x="576" y="119" fill="#2c3e50" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">Conversation</text>
+    <rect x="521" y="128" width="258" height="20" fill="#2c3e50" fill-opacity="0.025"/>
+    <text x="530" y="143" fill="#9c5530" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">#</text>
+    <text x="554" y="143" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">id</text>
+    <text x="530" y="163" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">→</text>
+    <text x="554" y="163" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">agent_id (FK)</text>
+    <rect x="521" y="168" width="258" height="20" fill="#2c3e50" fill-opacity="0.025"/>
+    <text x="530" y="183" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace"></text>
+    <text x="554" y="183" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">turn_count</text>
+    <line x1="520" y1="188" x2="780" y2="188" stroke="rgba(44,62,80,0.12)" stroke-width="1"/>
+    <text x="530" y="204" fill="#4f6275" font-size="9" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">V1 目标态 · 本期未建表</text>
+    <rect x="520" y="380" width="260" height="138" rx="6" fill="#f6f4f0" stroke="#4f6275" stroke-width="1" stroke-dasharray="5,4"/>
+    <line x1="520" y1="408" x2="780" y2="408" stroke="rgba(44,62,80,0.12)" stroke-width="1"/>
+    <rect x="528" y="385" width="40" height="14" rx="2" fill="none" stroke="#4f6275" stroke-opacity="0.45" stroke-width="0.8"/>
+    <text x="548" y="395" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.08em">ENTITY</text>
+    <text x="576" y="399" fill="#2c3e50" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">ConversationTurn</text>
+    <rect x="521" y="408" width="258" height="20" fill="#2c3e50" fill-opacity="0.025"/>
+    <text x="530" y="423" fill="#9c5530" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">#</text>
+    <text x="554" y="423" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">id</text>
+    <text x="530" y="443" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">→</text>
+    <text x="554" y="443" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">conversation_id (FK)</text>
+    <rect x="521" y="448" width="258" height="20" fill="#2c3e50" fill-opacity="0.025"/>
+    <text x="530" y="463" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace"></text>
+    <text x="554" y="463" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">role</text>
+    <text x="530" y="483" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace"></text>
+    <text x="554" y="483" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">content</text>
+    <line x1="520" y1="488" x2="780" y2="488" stroke="rgba(44,62,80,0.12)" stroke-width="1"/>
+    <text x="530" y="504" fill="#4f6275" font-size="9" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">V1 目标态 · 本期未建表</text>
+    <rect x="920" y="240" width="220" height="118" rx="6" fill="#f6f4f0"/>
+    <rect x="920" y="240" width="220" height="118" rx="6" fill="#f6f4f0" stroke="#4f6275" stroke-width="1"/>
+    <line x1="920" y1="268" x2="1140" y2="268" stroke="rgba(44,62,80,0.12)" stroke-width="1"/>
+    <rect x="928" y="245" width="40" height="14" rx="2" fill="none" stroke="#4f6275" stroke-opacity="0.45" stroke-width="0.8"/>
+    <text x="948" y="255" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.08em">ENTITY</text>
+    <text x="976" y="259" fill="#2c3e50" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">Prompt</text>
+    <rect x="921" y="268" width="218" height="20" fill="#2c3e50" fill-opacity="0.025"/>
+    <text x="930" y="283" fill="#9c5530" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">#</text>
+    <text x="954" y="283" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">id</text>
+    <text x="930" y="303" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace"></text>
+    <text x="954" y="303" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">name</text>
+    <rect x="921" y="308" width="218" height="20" fill="#2c3e50" fill-opacity="0.025"/>
+    <text x="930" y="323" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace"></text>
+    <text x="954" y="323" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">content</text>
+    <line x1="920" y1="328" x2="1140" y2="328" stroke="rgba(44,62,80,0.12)" stroke-width="1"/>
+    <text x="930" y="344" fill="#4f6275" font-size="9" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">Agent config 弱引用，无 FK</text>
+    <rect x="920" y="460" width="220" height="116" rx="6" fill="#f6f4f0"/>
+    <rect x="920" y="460" width="220" height="116" rx="6" fill="#f6f4f0" stroke="#4f6275" stroke-width="1"/>
+    <line x1="920" y1="488" x2="1140" y2="488" stroke="rgba(44,62,80,0.12)" stroke-width="1"/>
+    <rect x="928" y="465" width="40" height="14" rx="2" fill="none" stroke="#4f6275" stroke-opacity="0.45" stroke-width="0.8"/>
+    <text x="948" y="475" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.08em">ENTITY</text>
+    <text x="976" y="479" fill="#2c3e50" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">PromptVersion</text>
+    <rect x="921" y="488" width="218" height="20" fill="#2c3e50" fill-opacity="0.025"/>
+    <text x="930" y="503" fill="#9c5530" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">#</text>
+    <text x="954" y="503" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">id</text>
+    <text x="930" y="523" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">→</text>
+    <text x="954" y="523" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">prompt_id (FK)</text>
+    <rect x="921" y="528" width="218" height="20" fill="#2c3e50" fill-opacity="0.025"/>
+    <text x="930" y="543" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace"></text>
+    <text x="954" y="543" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">version</text>
+    <text x="930" y="563" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace"></text>
+    <text x="954" y="563" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">is_current</text>
+    <text x="440" y="626" fill="#4f6275" font-size="10" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">Conversation 与 ConversationTurn 见 script.sql 注释目标态；Tool/Prompt 由 Agent config 引用，不建 DB 外键。</text>
+        <line x1="40" y1="662" x2="1240" y2="662" stroke="#2c3e50" stroke-opacity="0.12" stroke-width="1"/>
+        <text x="40" y="679" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" letter-spacing="0.14em">LEGEND</text>
+        <rect x="140" y="673" width="14" height="3" fill="#2c3e50"/><text x="162" y="679" fill="#4f6275" font-size="9" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">本期建表实体</text><rect x="440" y="673" width="14" height="3" fill="#9c5530"/><text x="462" y="679" fill="#4f6275" font-size="9" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">V1 目标态（未建表）</text><rect x="740" y="673" width="14" height="3" fill="#4f6275"/><text x="762" y="679" fill="#4f6275" font-size="9" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">弱引用 / 无 FK</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>

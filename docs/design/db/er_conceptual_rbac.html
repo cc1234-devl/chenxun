@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>概念模型 · RBAC 域</title>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600&family=Noto+Serif:ital@0;1&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    :root {
+      --color-paper: #f6f4f0;
+      --color-ink: #2c3e50;
+      --color-muted: #4f6275;
+      --color-accent: #9c5530;
+    }
+    body { font-family: 'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif; background: #f6f4f0; color: #2c3e50; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2rem; }
+    .frame { max-width: 1320px; width: 100%; }
+    .diagram-container { width: 100%; overflow-x: auto; display: flex; justify-content: center; }
+    .eyebrow { font-family: 'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace; font-size: 8px; font-weight: 500; letter-spacing: 0.18em; text-transform: uppercase; color: #4f6275; margin-bottom: 8px; text-align: center; }
+    h1 { font-family: 'Instrument Serif', 'Noto Serif', 'Noto Sans SC', serif; font-size: 28px; font-weight: 400; letter-spacing: -0.02em; text-align: center; margin-bottom: 24px; }
+    svg { width: 100%; min-width: 1280px; display: block; margin: 0 auto; }
+    @media print { .diagram-container { overflow-x: visible; } svg { min-width: 0; } }
+  </style>
+</head>
+<body>
+  <div class="frame">
+    <p class="eyebrow">ER / Data Model</p>
+    <h1>概念模型 · RBAC 域</h1>
+    <div class="diagram-container">
+      <svg viewBox="0 0 1280 720" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="er_conceptual_rbac-title er_conceptual_rbac-desc">
+        <title id="er_conceptual_rbac-title">概念模型 · RBAC 域</title>
+        <desc id="er_conceptual_rbac-desc">用户、角色、权限及两张多对多关联实体的概念关系，展示 RBAC 授权链路。</desc>
+        <defs>
+          <marker id="arrow" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#4f6275"/></marker>
+          <marker id="arrow-accent" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#9c5530"/></marker>
+          <marker id="arrow-link" markerWidth="8" markerHeight="6" refX="7" refY="3" orient="auto"><polygon points="0 0, 8 3, 0 6" fill="#2c3e50"/></marker>
+        </defs>
+        <rect width="100%" height="100%" fill="#f6f4f0"/>
+    <line x1="260" y1="268.0" x2="310" y2="268.0" stroke="#4f6275" stroke-width="1" marker-end="url(#arrow)"/>
+    <rect x="264" y="248" width="42" height="12" rx="2" fill="#f6f4f0"/>
+    <text x="285" y="257" fill="#5a6b7d" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.06em">1 : N</text>
+    <line x1="490" y1="268.0" x2="540" y2="268.0" stroke="#4f6275" stroke-width="1" marker-end="url(#arrow)"/>
+    <rect x="494" y="248" width="42" height="12" rx="2" fill="#f6f4f0"/>
+    <text x="515" y="257" fill="#5a6b7d" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.06em">N : 1</text>
+    <line x1="760" y1="268.0" x2="810" y2="268.0" stroke="#4f6275" stroke-width="1" marker-end="url(#arrow)"/>
+    <rect x="764" y="248" width="42" height="12" rx="2" fill="#f6f4f0"/>
+    <text x="785" y="257" fill="#5a6b7d" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.06em">1 : N</text>
+    <line x1="1000" y1="268.0" x2="1050" y2="268.0" stroke="#4f6275" stroke-width="1" marker-end="url(#arrow)"/>
+    <rect x="1004" y="248" width="42" height="12" rx="2" fill="#f6f4f0"/>
+    <text x="1025" y="257" fill="#5a6b7d" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.06em">N : 1</text>
+    <rect x="60" y="200" width="200" height="136" rx="6" fill="#f6f4f0"/>
+    <rect x="60" y="200" width="200" height="136" rx="6" fill="rgba(156,85,48,0.08)" stroke="#9c5530" stroke-width="1"/>
+    <line x1="60" y1="228" x2="260" y2="228" stroke="rgba(44,62,80,0.12)" stroke-width="1"/>
+    <rect x="68" y="205" width="40" height="14" rx="2" fill="none" stroke="#9c5530" stroke-opacity="0.45" stroke-width="0.8"/>
+    <text x="88" y="215" fill="#9c5530" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.08em">ENTITY</text>
+    <text x="116" y="219" fill="#2c3e50" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">User 用户</text>
+    <rect x="61" y="228" width="198" height="20" fill="#2c3e50" fill-opacity="0.025"/>
+    <text x="70" y="243" fill="#9c5530" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">#</text>
+    <text x="94" y="243" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">id</text>
+    <text x="70" y="263" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace"></text>
+    <text x="94" y="263" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">username</text>
+    <rect x="61" y="268" width="198" height="20" fill="#2c3e50" fill-opacity="0.025"/>
+    <text x="70" y="283" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace"></text>
+    <text x="94" y="283" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">email</text>
+    <text x="70" y="303" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace"></text>
+    <text x="94" y="303" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">hashed_password</text>
+    <rect x="61" y="308" width="198" height="20" fill="#2c3e50" fill-opacity="0.025"/>
+    <text x="70" y="323" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace"></text>
+    <text x="94" y="323" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">is_active</text>
+    <rect x="310" y="230" width="180" height="76" rx="6" fill="#f6f4f0"/>
+    <rect x="310" y="230" width="180" height="76" rx="6" fill="#f6f4f0" stroke="#4f6275" stroke-width="1"/>
+    <line x1="310" y1="258" x2="490" y2="258" stroke="rgba(44,62,80,0.12)" stroke-width="1"/>
+    <rect x="318" y="235" width="40" height="14" rx="2" fill="none" stroke="#4f6275" stroke-opacity="0.45" stroke-width="0.8"/>
+    <text x="338" y="245" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.08em">ENTITY</text>
+    <text x="366" y="249" fill="#2c3e50" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">user_roles</text>
+    <rect x="311" y="258" width="178" height="20" fill="#2c3e50" fill-opacity="0.025"/>
+    <text x="320" y="273" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">→</text>
+    <text x="344" y="273" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">user_id (FK)</text>
+    <text x="320" y="293" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">→</text>
+    <text x="344" y="293" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">role_id (FK)</text>
+    <rect x="540" y="190" width="220" height="156" rx="6" fill="#f6f4f0"/>
+    <rect x="540" y="190" width="220" height="156" rx="6" fill="#f6f4f0" stroke="#4f6275" stroke-width="1"/>
+    <line x1="540" y1="218" x2="760" y2="218" stroke="rgba(44,62,80,0.12)" stroke-width="1"/>
+    <rect x="548" y="195" width="40" height="14" rx="2" fill="none" stroke="#4f6275" stroke-opacity="0.45" stroke-width="0.8"/>
+    <text x="568" y="205" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.08em">ENTITY</text>
+    <text x="596" y="209" fill="#2c3e50" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">Role 角色</text>
+    <rect x="541" y="218" width="218" height="20" fill="#2c3e50" fill-opacity="0.025"/>
+    <text x="550" y="233" fill="#9c5530" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">#</text>
+    <text x="574" y="233" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">id</text>
+    <text x="550" y="253" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace"></text>
+    <text x="574" y="253" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">code</text>
+    <rect x="541" y="258" width="218" height="20" fill="#2c3e50" fill-opacity="0.025"/>
+    <text x="550" y="273" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace"></text>
+    <text x="574" y="273" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">name</text>
+    <text x="550" y="293" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace"></text>
+    <text x="574" y="293" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">resource_scope</text>
+    <rect x="541" y="298" width="218" height="20" fill="#2c3e50" fill-opacity="0.025"/>
+    <text x="550" y="313" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace"></text>
+    <text x="574" y="313" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">scope_resource_ids</text>
+    <text x="550" y="333" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace"></text>
+    <text x="574" y="333" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">builtin</text>
+    <rect x="810" y="230" width="190" height="76" rx="6" fill="#f6f4f0"/>
+    <rect x="810" y="230" width="190" height="76" rx="6" fill="#f6f4f0" stroke="#4f6275" stroke-width="1"/>
+    <line x1="810" y1="258" x2="1000" y2="258" stroke="rgba(44,62,80,0.12)" stroke-width="1"/>
+    <rect x="818" y="235" width="40" height="14" rx="2" fill="none" stroke="#4f6275" stroke-opacity="0.45" stroke-width="0.8"/>
+    <text x="838" y="245" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.08em">ENTITY</text>
+    <text x="866" y="249" fill="#2c3e50" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">role_permissions</text>
+    <rect x="811" y="258" width="188" height="20" fill="#2c3e50" fill-opacity="0.025"/>
+    <text x="820" y="273" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">→</text>
+    <text x="844" y="273" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">role_id (FK)</text>
+    <text x="820" y="293" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">→</text>
+    <text x="844" y="293" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">permission_id (FK)</text>
+    <rect x="1050" y="220" width="180" height="96" rx="6" fill="#f6f4f0"/>
+    <rect x="1050" y="220" width="180" height="96" rx="6" fill="#f6f4f0" stroke="#4f6275" stroke-width="1"/>
+    <line x1="1050" y1="248" x2="1230" y2="248" stroke="rgba(44,62,80,0.12)" stroke-width="1"/>
+    <rect x="1058" y="225" width="40" height="14" rx="2" fill="none" stroke="#4f6275" stroke-opacity="0.45" stroke-width="0.8"/>
+    <text x="1078" y="235" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" text-anchor="middle" letter-spacing="0.08em">ENTITY</text>
+    <text x="1106" y="239" fill="#2c3e50" font-size="12" font-weight="600" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">Permission 权限</text>
+    <rect x="1051" y="248" width="178" height="20" fill="#2c3e50" fill-opacity="0.025"/>
+    <text x="1060" y="263" fill="#9c5530" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace">#</text>
+    <text x="1084" y="263" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">id</text>
+    <text x="1060" y="283" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace"></text>
+    <text x="1084" y="283" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">code</text>
+    <rect x="1051" y="288" width="178" height="20" fill="#2c3e50" fill-opacity="0.025"/>
+    <text x="1060" y="303" fill="#4f6275" font-size="10" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace"></text>
+    <text x="1084" y="303" fill="#2c3e50" font-size="11" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">name</text>
+    <text x="440" y="626" fill="#4f6275" font-size="10" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">用户有效权限 = 其所有角色权限的并集；授权判定还受 resource_scope 约束（非物理关系）。</text>
+        <line x1="40" y1="662" x2="1240" y2="662" stroke="#2c3e50" stroke-opacity="0.12" stroke-width="1"/>
+        <text x="40" y="679" fill="#4f6275" font-size="8" font-family="'Geist Mono', ui-monospace, 'Microsoft YaHei', monospace" letter-spacing="0.14em">LEGEND</text>
+        <rect x="140" y="673" width="14" height="3" fill="#2c3e50"/><text x="162" y="679" fill="#4f6275" font-size="9" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">实体 / Entity</text><rect x="440" y="673" width="14" height="3" fill="#4f6275"/><text x="462" y="679" fill="#4f6275" font-size="9" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">关联实体 / Link</text><rect x="740" y="673" width="14" height="3" fill="#9c5530"/><text x="762" y="679" fill="#4f6275" font-size="9" font-family="'Geist', 'Noto Sans SC', 'Microsoft YaHei', system-ui, sans-serif">焦点实体</text>
+      </svg>
+    </div>
+  </div>
+</body>
+</html>
