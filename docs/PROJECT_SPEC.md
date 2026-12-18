@@ -1,5 +1,7 @@
 # 辰光Agent平台 — 项目说明书
 
+> **已被 `docs/prd/PROJECT_SPEC_V3.md`（全量 PRD V3）取代，仅保留供历史追溯，请勿作为需求依据。**
+>
 > 本文档旨在帮助开发者快速理解项目全貌，以便高效地修改和扩展代码。
 
 ---
@@ -188,11 +190,11 @@ APP_DEBUG=true
 DB_HOST=127.0.0.1
 DB_PORT=3306
 DB_USER=root
-DB_PASSWORD=123456
+DB_PASSWORD=<your-db-password>
 DB_NAME=chenguang
 REDIS_HOST=localhost
 REDIS_PORT=6379
-REDIS_PASSWORD=123456
+REDIS_PASSWORD=<your-redis-password>
 REDIS_DB=0
 LOG_LEVEL=DEBUG
 LOG_DIR=logs
